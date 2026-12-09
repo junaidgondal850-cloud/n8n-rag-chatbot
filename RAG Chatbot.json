@@ -1,5 +1,5 @@
 {
-  "name": "First RAG Chatbot",
+  "name": "RAG Chatbot",
   "nodes": [
     {
       "parameters": {

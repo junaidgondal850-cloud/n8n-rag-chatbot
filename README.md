@@ -1,14 +1,10 @@
-# RAG Chatbot for Business Support (n8n + Supabase + Groq)
+# RAG Chatbot for Business Support (n8n + Supabase + OpenAI)
 
-A Retrieval-Augmented Generation (RAG) chatbot built entirely with **n8n**, using **Supabase** as a vector database and **Groq** (Llama models) for fast, free-tier AI responses. The chatbot answers customer questions using only the business's own knowledge base — no hallucinated answers.
+A Retrieval-Augmented Generation (RAG) chatbot built entirely with **n8n**, using **Supabase** as a vector database and **OpenAI** for both embeddings and chat responses. The chatbot answers customer questions using only the business's own knowledge base — no hallucinated answers.
 
 Built as a demo project for **Zenith Living Furniture** (a fictional furniture company) to showcase how a small business can get an AI support agent without any paid infrastructure.
 
 ---
-
-## 🎥 Demo
-
-> Add a short screen-recording link here (Loom / YouTube) showing the chatbot answering a few questions live.
 
 ## 🖼️ Screenshots
 
@@ -25,7 +21,7 @@ Business document → Chunking → Embeddings → Supabase Vector Store
 
 **Workflow 2 — Live Chat (runs on every user message)**
 ```
-User question → AI Agent → Retrieve relevant chunks (Supabase) → Groq LLM → Answer
+User question → AI Agent → Retrieve relevant chunks (Supabase) → OpenAI LLM → Answer
 ```
 
 The AI Agent decides, per question, whether it needs to search the knowledge base (as a tool) before answering — this keeps responses grounded in the actual business data instead of the model's general knowledge.
@@ -39,7 +35,7 @@ The AI Agent decides, per question, whether it needs to search the knowledge bas
 | Workflow automation | [n8n](https://n8n.io) | Visual, no-code workflow builder |
 | Vector database | [Supabase](https://supabase.com) (pgvector) | Free tier, Postgres-based |
 | Embeddings | OpenAI `text-embedding-3-small` | Cheap, high quality |
-| LLM | [Groq](https://groq.com) (Llama models) | Free, extremely fast inference |
+| LLM | [OpenAI](https://platform.openai.com) Chat Model | Reliable, widely-supported models |
 | Chat interface | n8n Chat Trigger | Built-in, no separate frontend needed |
 
 ---
@@ -62,9 +58,9 @@ The AI Agent decides, per question, whether it needs to search the knowledge bas
 
 1. Create a free [n8n Cloud](https://n8n.io) account or self-host n8n.
 2. Create a free [Supabase](https://supabase.com) project and run the SQL quickstart (pgvector + `match_documents` function) from the Supabase AI docs.
-3. Get a free API key from [Groq Console](https://console.groq.com).
+3. Get an API key from [OpenAI Platform](https://platform.openai.com) (requires billing to be set up).
 4. Import `workflows/1-data-upload.json`, set your Supabase and OpenAI credentials, and run it once to index your own document.
-5. Import `workflows/2-chat-agent.json`, set your Groq and Supabase credentials, and start chatting.
+5. Import `workflows/2-chat-agent.json`, set your OpenAI and Supabase credentials, and start chatting.
 
 ---
 
@@ -79,4 +75,5 @@ The AI Agent decides, per question, whether it needs to search the knowledge bas
 
 ## 📬 Contact
 
-> Add your name, LinkedIn, and email here.
+> Name: Muhammad Junaid , email: junaidgondal850@gmail.com.
+

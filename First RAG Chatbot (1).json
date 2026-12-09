@@ -1,0 +1,172 @@
+{
+  "name": "First RAG Chatbot",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -1168,
+        -576
+      ],
+      "id": "01d3f3c9-ea08-4641-9788-fb61b0d25909",
+      "name": "When chat message received",
+      "webhookId": "c1b5db97-a60f-41f8-8eda-0a528fe12fa1"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a helpful assistant\n\n- Aap Zenith Living Furniture ke customer support assistant hain. Sirf diye gaye tool/database se mili maloomat ke basis par jawab dein. Agar jawab database mein na mile to saaf keh dein \"Maloomat mere paas nahi hai, aap humari support team 0300-1234567 par rabta karein.\""
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -928,
+        -672
+      ],
+      "id": "7b5444b5-5bd8-4f11-821c-3c26bea656f1",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1"
+        },
+        "responsesApiEnabled": false,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -976,
+        -480
+      ],
+      "id": "ed9cc7bd-e027-4e95-8ffe-bab6d123557f",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Contains information about Zenith Living Furniture's products, prices, shipping policy, returns, warranty, payment methods, and FAQs. Use this to answer any customer question about the company.",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "id"
+        },
+        "topK": 10,
+        "includeDocumentMetadata": false,
+        "options": {
+          "queryName": "match_documents"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.4,
+      "position": [
+        -752,
+        -464
+      ],
+      "id": "52419f30-0169-418d-b48b-f4133480caec",
+      "name": "Supabase Vector Store1",
+      "credentials": {
+        "supabaseApi": {
+          "id": "hdYJwXAeKdD7jDH9",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -656,
+        -256
+      ],
+      "id": "6f4539ea-dff1-473f-9968-e6376c1dac5c",
+      "name": "Embeddings OpenAI1",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase Vector Store1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Supabase Vector Store1",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "d071c7fa-e937-4c1f-aefe-745c38d2d34c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7640472783d382ab09d808786e610c77f496b39b18c024de0bf1803ad798b3e4"
+  },
+  "nodeGroups": [],
+  "id": "GFv3Iw87yJi7DiC3",
+  "tags": []
+}

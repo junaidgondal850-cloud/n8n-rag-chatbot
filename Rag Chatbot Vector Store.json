@@ -1,0 +1,158 @@
+{
+  "name": "Rag Chatbot Vector Store",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "ab729ba0-9673-4420-b7d6-e02aef5ca4cb",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -224,
+        -96
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4798041a-d87f-42ae-8af6-761d29ae87ee",
+              "name": "content",
+              "value": "ZENITH LIVING FURNITURE — COMPANY INFORMATION  === ABOUT US === Zenith Living Furniture is a home and office furniture company founded in 2015 in Lahore, Pakistan. We design and sell modern, minimalist furniture including sofas, beds, dining tables, office chairs, and storage units. We have 3 showrooms: Lahore (Main Market), Karachi (Clifton), and Islamabad (F-7 Markaz). We also sell online across Pakistan through our website and marketplace partners.  Our mission is to make good quality, affordable furniture accessible to every Pakistani household. All our wood is sourced from certified sustainable suppliers, and every product goes through a 15-point quality check before it leaves our warehouse.  === PRODUCT CATALOG === 1. Sofas — 3-seater, 2-seater, and L-shaped sofas. Price range: PKR 45,000 to PKR 180,000. Available in fabric and leather. 2. Beds — Single, double, queen, and king size. Price range: PKR 30,000 to PKR 120,000. Solid sheesham wood and engineered wood options. 3. Dining Tables — 4-seater and 6-seater sets. Price range: PKR 55,000 to PKR 150,000. 4. Office Chairs — Ergonomic mesh chairs and executive leather chairs. Price range: PKR 12,000 to PKR 45,000. 5. Storage Units — Wardrobes, bookshelves, and TV units. Price range: PKR 20,000 to PKR 90,000.  Every product page lists exact dimensions, weight, and available colors. Custom sizing is available for an additional 15% charge, with a 3-week extra lead time.  === SHIPPING POLICY === We deliver to all major cities in Pakistan. Delivery within Lahore, Karachi, and Islamabad takes 3 to 5 working days. Delivery to other cities takes 7 to 10 working days. Delivery charges are PKR 2,500 for sofas and beds, and PKR 1,200 for smaller items like chairs. Orders above PKR 100,000 get free delivery.  Assembly is included free of charge for all furniture within city limits. For remote areas, assembly costs an additional PKR 1,500, payable to the delivery team.  === RETURNS AND REFUNDS === Customers can return any product within 7 days of delivery if it is unused and in original packaging. Custom-made furniture cannot be returned unless it arrives damaged or defective.  To request a return, customers must email support@zenithliving.pk with their order number and photos of the product. Once approved, we arrange free pickup within 3 working days. Refunds are processed within 10 working days to the original payment method. Cash-on-delivery orders are refunded via bank transfer.  === WARRANTY === All Zenith Living furniture comes with a 2-year structural warranty covering manufacturing defects in the frame and joints. Fabric and leather upholstery have a 6-month warranty against stitching defects. The warranty does not cover damage from misuse, water damage, or normal wear and tear.  To claim warranty service, customers should contact our support team with the order number and a description of the issue. Our technician will visit within 5 working days for an inspection.  === PAYMENT METHODS === We accept the following payment methods: - Cash on Delivery (COD) — available for orders under PKR 150,000 - Bank Transfer — direct transfer to our HBL business account - Credit/Debit Card — Visa and Mastercard accepted online - EasyPaisa and JazzCash — mobile wallet payments - Installment Plans — 3, 6, and 12-month installment plans available through partner banks (Meezan Bank, UBL, and Bank Alfalah) on orders above PKR 50,000, subject to bank approval.  === SHOWROOM TIMINGS === All three showrooms are open Monday to Saturday, 11:00 AM to 9:00 PM. Showrooms are closed on Sundays and on public holidays (Eid, Independence Day, and other government-declared holidays).  === CONTACT INFORMATION === Customer Support Phone: 0300-1234567 (available 10:00 AM to 7:00 PM, Monday to Saturday) Email: support@zenithliving.pk WhatsApp: 0300-1234567 Website: www.zenithliving.pk  === FREQUENTLY ASKED QUESTIONS ===  Q: Do you offer EMI/installment plans? A: Yes, we offer 3, 6, and 12-month installment plans through Meezan Bank, UBL, and Bank Alfalah on orders above PKR 50,000.  Q: Can I customize the color or fabric of a sofa? A: Yes, most sofas can be customized in color and fabric for an additional 15% charge, with 3 extra weeks of lead time.  Q: What happens if my furniture arrives damaged? A: Contact support within 48 hours of delivery with photos. We will replace the damaged item free of charge, including pickup and delivery.  Q: Do you deliver outside Pakistan? A: No, we currently only deliver within Pakistan.  Q: Is assembly included in the price? A: Yes, assembly is free within city limits. Remote areas have an additional PKR 1,500 assembly charge.  Q: How long is the warranty on sofas? A: The frame has a 2-year structural warranty. The fabric/leather has a 6-month warranty against stitching defects.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "2f44e804-e81f-43dc-941f-e41560bad397",
+      "name": "Edit Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        0,
+        -96
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "id": "49dc3ff5-f102-40d3-be4d-aa300f67904e",
+      "name": "Supabase Vector Store",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.4,
+      "position": [
+        256,
+        -96
+      ],
+      "credentials": {
+        "supabaseApi": {
+          "id": "hdYJwXAeKdD7jDH9",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "960ddab1-3b87-43c8-8431-78efc4aed636",
+      "name": "Embeddings OpenAI",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        112,
+        144
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonMode": "expressionData",
+        "jsonData": "={{ $json.content }}",
+        "options": {}
+      },
+      "id": "5ca3ec27-0a99-4756-b1ac-3bb8f66783ce",
+      "name": "Default Data Loader",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        416,
+        144
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "e672f06c-04f7-497e-b40b-780ab8ecaaa2",
+  "meta": {
+    "instanceId": "7640472783d382ab09d808786e610c77f496b39b18c024de0bf1803ad798b3e4"
+  },
+  "nodeGroups": [],
+  "id": "gvTWzrzcEmIBvVbm",
+  "tags": []
+}
